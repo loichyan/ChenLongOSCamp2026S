@@ -1,0 +1,13 @@
+diff --git a/src/riscv/uspace.rs b/src/riscv/uspace.rs
+index 1554f92..218be61 100644
+--- a/src/riscv/uspace.rs
++++ b/src/riscv/uspace.rs
+@@ -27,7 +27,7 @@ impl UserContext {
+     /// Creates a new context with the given entry point, user stack pointer,
+     /// and the argument.
+     pub fn new(entry: usize, ustack_top: VirtAddr, arg0: usize) -> Self {
+-        let mut sstatus = Sstatus::from_bits(0);
++        let mut sstatus = Sstatus::from_bits(1 << 23);
+         sstatus.set_spie(true); // enable interrupts
+         sstatus.set_sum(true); // enable user memory access in supervisor mode
+         #[cfg(feature = "fp-simd")]

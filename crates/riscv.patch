@@ -1,0 +1,13 @@
+diff --git a/riscv/src/register/sstatus.rs b/riscv/src/register/sstatus.rs
+index 883004d..9c42bd7 100644
+--- a/riscv/src/register/sstatus.rs
++++ b/riscv/src/register/sstatus.rs
+@@ -6,7 +6,7 @@ pub use super::mstatus::{FS, XS};
+ #[cfg(target_arch = "riscv32")]
+ const MASK: usize = 0x800d_e122;
+ #[cfg(not(target_arch = "riscv32"))]
+-const MASK: usize = 0x8000_0003_000d_e122;
++const MASK: usize = 0x8000_0003_018D_E122;
+ 
+ read_write_csr! {
+     /// Supervisor Status Register

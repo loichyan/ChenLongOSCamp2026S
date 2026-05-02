@@ -233,7 +233,6 @@ dependencies = [
 [[package]]
 name = "axcpu"
 version = "0.3.0"
-source = "git+https://github.com/arceos-org/axcpu.git?tag=dev-v03#72ef3859952b7340bae261c9a50c32705e602017"
 dependencies = [
  "aarch64-cpu",
  "axbacktrace",
@@ -1749,8 +1748,6 @@ dependencies = [
 [[package]]
 name = "page_table_entry"
 version = "0.5.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dda9891ec368fda90e4b2cc36592b4881073e25a339fe7e3eddd811f0cf6bf18"
 dependencies = [
  "aarch64-cpu",
  "bitflags 2.10.0",
@@ -1982,8 +1979,6 @@ dependencies = [
 [[package]]
 name = "riscv"
 version = "0.14.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0f1671c79a01a149fe000af2429ce9ccc8e58cdecda72672355d50e5536b363c"
 dependencies = [
  "critical-section",
  "embedded-hal",
@@ -1995,8 +1990,6 @@ dependencies = [
 [[package]]
 name = "riscv-macros"
 version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e8c4aa1ea1af6dcc83a61be12e8189f9b293c3ba5a487778a4cd89fb060fdbbc"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -2006,8 +1999,6 @@ dependencies = [
 [[package]]
 name = "riscv-pac"
 version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8188909339ccc0c68cfb5a04648313f09621e8b87dc03095454f1a11f6c5d436"
 
 [[package]]
 name = "riscv_goldfish"
@@ -2141,6 +2132,8 @@ dependencies = [
 [[package]]
 name = "sg200x-bsp"
 version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3113cfa610f124a87dcc753aa69b3046c70df80d145347043e31c8a2de4dfd8f"
 dependencies = [
  "bit-struct",
  "log",

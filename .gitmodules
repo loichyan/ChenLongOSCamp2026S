@@ -2,3 +2,12 @@
 	path = arceos
 	url = https://github.com/arceos-starry/arceos
 	branch = dev
+[submodule "crates/page_table_multiarch"]
+	path = crates/page_table_multiarch
+	url = https://github.com/arceos-org/page_table_multiarch
+[submodule "crates/riscv"]
+	path = crates/riscv
+	url = https://github.com/rust-embedded/riscv
+[submodule "crates/axcpu"]
+	path = crates/axcpu
+	url = https://github.com/arceos-org/axcpu

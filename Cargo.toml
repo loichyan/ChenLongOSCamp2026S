@@ -1,7 +1,7 @@
 [workspace]
 resolver = "2"
 members = ["api", "core"]
-exclude = ["arceos"]
+exclude = ["arceos", "crates"]
 
 [workspace.package]
 version = "0.1.0"
@@ -147,3 +147,10 @@ optional = true
 [package.metadata.vendor-filter]
 platforms = ["riscv64gc-unknown-none-elf", "loongarch64-unknown-none-softfloat"]
 all-features = true
+
+[patch.crates-io]
+page_table_entry = { path = "crates/page_table_multiarch/page_table_entry" }
+riscv = { path = "crates/riscv/riscv" }
+
+[patch."https://github.com/arceos-org/axcpu.git"]
+axcpu = { path = "crates/axcpu" }
