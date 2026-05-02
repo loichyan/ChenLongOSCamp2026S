@@ -9,15 +9,21 @@ static mut BOOT_PT_SV39: Aligned4K<[u64; 512]> = Aligned4K::new([0; 512]);
 
 #[allow(clippy::identity_op)] // (0x0 << 10) here makes sense because it's an address
 unsafe fn init_boot_page_table() {
+    // bit[62] CACHE,bit[61] BUF，bit[60] SHARE PAGE_KERNEL
+    // bit[63] SO，bit[60] SHARE PAGE_IOREMAP
     unsafe {
         // 0x0000_0000..0x4000_0000, VRWX_GAD, 1G block
-        BOOT_PT_SV39[0] = (0x0 << 10) | 0xef;
-        // 0x8000_0000..0xc000_0000, VRWX_GAD, 1G block
-        BOOT_PT_SV39[2] = (0x80000 << 10) | 0xef;
+        BOOT_PT_SV39[0] = (0x0 << 10) | 0xef | (1 << 63) | (1 << 60);
+        // 0x4000_0000..0x8000_0000, VRWX_GAD, 1G block
+        BOOT_PT_SV39[1] = (0x40000 << 10) | 0xef | (1 << 63) | (1 << 60);
+        // 0x8000_0000..0xC000_0000, VRWX_GAD, 1G block
+        BOOT_PT_SV39[2] = (0x80000 << 10) | 0xef | (0x7 << 60);
         // 0xffff_ffc0_0000_0000..0xffff_ffc0_4000_0000, VRWX_GAD, 1G block
-        BOOT_PT_SV39[0x100] = (0x0 << 10) | 0xef;
-        // 0xffff_ffc0_8000_0000..0xffff_ffc0_c000_0000, VRWX_GAD, 1G block
-        BOOT_PT_SV39[0x102] = (0x80000 << 10) | 0xef;
+        BOOT_PT_SV39[0x100] = (0x0 << 10) | 0xef | (1 << 63) | (1 << 60);
+        // 0xffff_ffc0_4000_0000..0xffff_ffc0_8000_0000, VRWX_GAD, 1G block
+        BOOT_PT_SV39[0x101] = (0x40000 << 10) | 0xef | (1 << 63) | (1 << 60);
+        // 0xffff_ffc0_8000_0000..0xffff_ffc0_C000_0000, VRWX_GAD, 1G block
+        BOOT_PT_SV39[0x102] = (0x80000 << 10) | 0xef | (0x7 << 60);
     }
 }
 
@@ -28,12 +34,37 @@ unsafe fn init_mmu() {
     }
 }
 
+
+#[unsafe(naked)]
+unsafe extern "C" fn early_tests() {
+    core::arch::naked_asm!(
+        // UART base address
+        "li t0, 0x4140000",
+
+        // 输出 'Boot\r\n'
+        "li t1, 'B'",
+        "sb t1, 0(t0)",
+        "li t1, 'o'",
+        "sb t1, 0(t0)",
+        "li t1, 'o'",
+        "sb t1, 0(t0)",
+        "li t1, 't'",
+        "sb t1, 0(t0)",
+        "li t1, 0x0d",   // '\r'
+        "sb t1, 0(t0)",
+        "li t1, 0x0a",   // '\n'
+        "sb t1, 0(t0)",
+
+        "ret",
+    );
+}
+
 /// The earliest entry point for the primary CPU.
 #[unsafe(naked)]
 #[unsafe(no_mangle)]
 #[unsafe(link_section = ".text.boot")]
 unsafe extern "C" fn _start() -> ! {
-    // PC = 0x8020_0000
+    // PC = 0x4020_0000
     // a0 = hartid
     // a1 = dtb
     core::arch::naked_asm!("
@@ -44,12 +75,16 @@ unsafe extern "C" fn _start() -> ! {
         add     sp, sp, t0              // setup boot stack
 
         call    {init_boot_page_table}
-        call    {init_mmu}              // setup boot page table and enabel MMU
+
+        call    {early_tests}            // early UART test
+        call    {init_mmu}               // setup boot page table and enable MMU
+        call    {early_tests}            // early UART test after MMU
 
         li      s2, {phys_virt_offset}  // fix up virtual high address
         add     sp, sp, s2
 
         mv      a0, s0
+        addi    a0, a0, -1
         mv      a1, s1
         la      a2, {entry}
         add     a2, a2, s2
@@ -61,14 +96,14 @@ unsafe extern "C" fn _start() -> ! {
         init_boot_page_table = sym init_boot_page_table,
         init_mmu = sym init_mmu,
         entry = sym axplat::call_main,
+        early_tests = sym early_tests,
     )
 }
 
 /// The earliest entry point for secondary CPUs.
 #[cfg(feature = "smp")]
 #[unsafe(naked)]
-#[unsafe(no_mangle)]
-unsafe extern "C" fn _start_secondary() -> ! {
+pub(crate) unsafe extern "C" fn _start_secondary() -> ! {
     // a0 = hartid
     // a1 = SP
     core::arch::naked_asm!("
@@ -82,6 +117,7 @@ unsafe extern "C" fn _start_secondary() -> ! {
         add     sp, sp, s1
 
         mv      a0, s0
+        addi    a0, a0, -1
         la      a1, {entry}
         add     a1, a1, s1
         jalr    a1                      // call_secondary_main(cpu_id)
