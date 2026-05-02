@@ -14,6 +14,8 @@ cfg_if::cfg_if! {
         extern crate axplat_x86_pc;
     } else if #[cfg(all(target_arch = "riscv64", feature = "riscv64-qemu-virt"))] {
         extern crate axplat_riscv64_qemu_virt;
+    } else if #[cfg(all(target_arch = "riscv64", feature = "riscv64-sg2002"))] {
+        extern crate axplat_riscv64_sg2002;
     } else if #[cfg(all(target_arch = "loongarch64", feature = "loongarch64-qemu-virt"))] {
         extern crate axplat_loongarch64_qemu_virt;
     } else {
@@ -27,5 +29,8 @@ use axstd::println;
 
 #[cfg_attr(feature = "axstd", unsafe(no_mangle))]
 fn main() {
+    unsafe {
+        (0x1000_0000 as *mut u8).write_volatile(3);
+    }
     println!("Hello, world!");
 }

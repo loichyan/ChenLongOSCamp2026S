@@ -1,0 +1,21 @@
+[package]
+name = "axplat-riscv64-sg2002"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+homepage.workspace = true
+documentation.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[features]
+irq = ["axplat/irq"]
+smp = ["axplat/smp"]
+
+[dependencies]
+axconfig-macros = "0.2"
+axcpu = "0.3"
+axplat = "0.4"
+ns16550a = "1.0.1"

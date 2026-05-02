@@ -127,6 +127,7 @@ dependencies = [
  "axplat-aarch64-raspi",
  "axplat-loongarch64-qemu-virt",
  "axplat-riscv64-qemu-virt",
+ "axplat-riscv64-sg2002",
  "axplat-x86-pc",
  "axstd",
  "cfg-if",
@@ -758,7 +759,7 @@ dependencies = [
  "lazyinit",
  "log",
  "loongArch64",
- "ns16550a",
+ "ns16550a 0.5.0",
  "page_table_entry",
 ]
 
@@ -786,6 +787,16 @@ dependencies = [
  "riscv",
  "riscv_goldfish",
  "sbi-rt",
+]
+
+[[package]]
+name = "axplat-riscv64-sg2002"
+version = "0.2.0"
+dependencies = [
+ "axconfig-macros",
+ "axcpu",
+ "axplat",
+ "ns16550a 1.0.1",
 ]
 
 [[package]]
@@ -1665,6 +1676,12 @@ name = "ns16550a"
 version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e3cd8abe9e54bce27659507b94f355c9334378ab15da332b6986b3583ebf7228"
+
+[[package]]
+name = "ns16550a"
+version = "1.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "73c03d0e05cd434065aaf010ce73766a8c469149598203798efc38847f64b676"
 
 [[package]]
 name = "num-traits"
