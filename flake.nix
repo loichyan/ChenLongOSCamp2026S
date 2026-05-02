@@ -98,10 +98,11 @@
             axconfig-gen
             cargo-binutils
             cargo-axplat
+            picocom
             qemu
-            tinyxxd
             riscv64-linux-musl-cross
             rust-dev-with-rust-analyzer
+            tinyxxd
           ];
           shellHook = ''
             # Let makefiles choose rust-{objcopy,objdump}
