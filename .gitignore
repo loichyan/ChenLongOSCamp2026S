@@ -14,6 +14,6 @@
 *.swp
 *.swo
 
-/rootfs/tmp/mnt_rootfs
 /rootfs/bin
+/rootfs/tmp
 /asm.txt
