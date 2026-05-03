@@ -11,3 +11,6 @@
 [submodule "crates/axcpu"]
 	path = crates/axcpu
 	url = https://github.com/arceos-org/axcpu
+[submodule "rootfs/busybox"]
+	path = rootfs/busybox
+	url = https://github.com/vda-linux/busybox_mirror
